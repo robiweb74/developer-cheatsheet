@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Cheatsheet - Git, Node.js, Python, WSL, Rust</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+
+        nav {
+            background-color: #34495e;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav li {
+            margin: 5px 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #2c3e50;
+        }
+
+        section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .tech-section {
+            margin-bottom: 40px;
+        }
+
+        .install-section {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .code-block {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .windows-install, .ubuntu-install {
+            margin-bottom: 20px;
+        }
+
+        .windows-install h4, .ubuntu-install h4 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .note {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .tip {
+            background-color: #d4edda;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Developer Cheatsheet</h1>
+        <p>Git, Node.js, Python, WSL, and Rust - Installation & Commands</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#git">Git</a></li>
+            <li><a href="#nodejs">Node.js</a></li>
+            <li><a href="#python">Python</a></li>
+            <li><a href="#wsl">WSL</a></li>
+            <li><a href="#rust">Rust</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Git Section -->
+        <section id="git" class="tech-section">
+            <h2>🔧 Git</h2>
+
+            <div class="install-section">
+                <h3>Installation</h3>
+
+                <div class="windows-install">
+                    <h4>Windows 11 Installation</h4>
+                    <div class="code-block">
+# Method 1: Using Winget (recommended)<br>
+winget install --id Git.Git -e --source winget<br><br>
+
+# Method 2: Download from official site<br>
+1. Download from https://git-scm.com/download/win<br>
+2. Run the installer<br>
+3. Keep default options (Git Bash, Git GUI, etc.)<br>
+4. Choose "Use Git from the Windows Command Prompt"<br>
+5. Complete installation
+                    </div>
+                </div>
+
+                <div class="ubuntu-install">
+                    <h4>Ubuntu Installation</h4>
+                    <div class="code-block">
+# Update package list<br>
+sudo apt update<br><br>
+
+# Install Git<br>
+sudo apt install git -y<br><br>
+
+# Verify installation<br>
+git --version
+                    </div>
+                </div>
+            </div>
+
+            <h3>Common Git Commands</h3>
+
+            <table>
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>git init</code></td>
+                    <td>Initialize a new Git repository</td>
+                </tr>
+                <tr>
+                    <td><code>git clone [url]</code></td>
+                    <td>Clone a repository</td>
+                </tr>
+                <tr>
+                    <td><code>git status</code></td>
+                    <td>Check the status of your working directory</td>
+                </tr>
+                <tr>
+                    <td><code>git add [file]</code></td>
+                    <td>Add file to staging area</td>
+                </tr>
+                <tr>
+                    <td><code>git add .</code></td>
+                    <td>Add all changes to staging area</td>
+                </tr>
+                <tr>
+                    <td><code>git commit -m "message"</code></td>
+                    <td>Commit changes with a message</td>
+                </tr>
+                <tr>
+                    <td><code>git push</code></td>
+                    <td>Push changes to remote repository</td>
+                </tr>
+                <tr>
+                    <td><code>git pull</code></td>
+                    <td>Pull changes from remote repository</td>
+                </tr>
+                <tr>
+                    <td><code>git branch</code></td>
+                    <td>List all branches</td>
+                </tr>
+                <tr>
+                    <td><code>git checkout [branch]</code></td>
+                    <td>Switch to a branch</td>
+                </tr>
+                <tr>
+                    <td><code>git merge [branch]</code></td>
+                    <td>Merge a branch into current branch</td>
+                </tr>
+            </table>
+
+            <div class="note">
+                <strong>Tip:</strong> Use <code>git log</code> to view commit history and <code>git diff</code> to see changes before committing.
+            </div>
+        </section>
+
+        <!-- Node.js Section -->
+        <section id="nodejs" class="tech-section">
+            <h2>🟩 Node.js</h2>
+
+            <div class="install-section">
+                <h3>Installation</h3>
+
+                <div class="windows-install">
+                    <h4>Windows 11 Installation</h4>
+                    <div class="code-block">
+# Method 1: Using Winget (recommended)<br>
+winget install OpenJS.NodeJS.LTS<br><br>
+
+# Method 2: Using NVM (Node Version Manager)<br>
+1. Install NVM from https://github.com/coreybutler/nvm-windows/releases<br>
+2. Run installer as administrator<br>
+3. Open new terminal and install Node.js:<br>
+   nvm install lts<br>
+   nvm use lts<br><br>
+
+# Method 3: Direct download<br>
+1. Download from https://nodejs.org/<br>
+2. Run the installer<br>
+3. Follow installation steps
+                    </div>
+                </div>
+
+                <div class="ubuntu-install">
+                    <h4>Ubuntu Installation</h4>
+                    <div class="code-block">
+# Method 1: Using NodeSource (recommended)<br>
+curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -<br>
+sudo apt install -y nodejs<br><br>
+
+# Method 2: Using NVM (Node Version Manager)<br>
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash<br>
+source ~/.bashrc<br>
+nvm install --lts<br>
+nvm use --lts<br><br>
+
+# Verify installation<br>
+node --version<br>
+npm --version
+                    </div>
+                </div>
+            </div>
+
+            <h3>Common Node.js Commands</h3>
+
+            <table>
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>node [file.js]</code></td>
+                    <td>Run a JavaScript file</td>
+                </tr>
+                <tr>
+                    <td><code>npm init</code></td>
+                    <td>Initialize a new npm package</td>
+                </tr>
+                <tr>
+                    <td><code>npm install [package]</code></td>
+                    <td>Install a package</td>
+                </tr>
+                <tr>
+                    <td><code>npm install -g [package]</code></td>
+                    <td>Install a package globally</td>
+                </tr>
+                <tr>
+                    <td><code>npm start</code></td>
+                    <td>Start the application</td>
+                </tr>
+                <tr>
+                    <td><code>npm run [script]</code></td>
+                    <td>Run a custom script</td>
+                </tr>
+                <tr>
+                    <td><code>npm update</code></td>
+                    <td>Update all packages</td>
+                </tr>
+                <tr>
+                    <td><code>npm uninstall [package]</code></td>
+                    <td>Uninstall a package</td>
+                </tr>
+            </table>
+
+            <div class="tip">
+                <strong>Pro Tip:</strong> Use <code>npx</code> to run packages without installing them globally: <code>npx create-react-app my-app</code>
+            </div>
+        </section>
+
+        <!-- Python Section -->
+        <section id="python" class="tech-section">
+            <h2>🐍 Python</h2>
+
+            <div class="install-section">
+                <h3>Installation</h3>
+
+                <div class="windows-install">
+                    <h4>Windows 11 Installation</h4>
+                    <div class="code-block">
+# Method 1: Using Winget (recommended)<br>
+winget install Python.Python.3<br><br>
+
+# Method 2: Download from official site<br>
+1. Download from https://www.python.org/downloads/<br>
+2. Run the installer<br>
+3. Check "Add Python to PATH"<br>
+4. Complete installation<br><br>
+
+# Verify installation<br>
+python --version<br>
+pip --version
+                    </div>
+                </div>
+
+                <div class="ubuntu-install">
+                    <h4>Ubuntu Installation</h4>
+                    <div class="code-block">
+# Update package list<br>
+sudo apt update<br><br>
+
+# Install Python and pip<br>
+sudo apt install python3 python3-pip python3-venv -y<br><br>
+
+# Create symbolic links (optional)<br>
+sudo ln -s /usr/bin/python3 /usr/bin/python<br>
+sudo ln -s /usr/bin/pip3 /usr/bin/pip<br><br>
+
+# Verify installation<br>
+python3 --version<br>
+pip3 --version
+                    </div>
+                </div>
+            </div>
+
+            <h3>Common Python Commands</h3>
+
+            <table>
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>python [file.py]</code></td>
+                    <td>Run a Python script</td>
+                </tr>
+                <tr>
+                    <td><code>python -m pip install [package]</code></td>
+                    <td>Install a package</td>
+                </tr>
+                <tr>
+                    <td><code>python -m venv [env_name]</code></td>
+                    <td>Create a virtual environment</td>
+                </tr>
+                <tr>
+                    <td><code>source [env_name]/bin/activate</code></td>
+                    <td>Activate virtual environment (Linux/Mac)</td>
+                </tr>
+                <tr>
+                    <td><code>[env_name]\Scripts\activate</code></td>
+                    <td>Activate virtual environment (Windows)</td>
+                </tr>
+                <tr>
+                    <td><code>pip list</code></td>
+                    <td>List installed packages</td>
+                </tr>
+                <tr>
+                    <td><code>pip freeze > requirements.txt</code></td>
+                    <td>Export installed packages to requirements file</td>
+                </tr>
+                <tr>
+                    <td><code>pip install -r requirements.txt</code></td>
+                    <td>Install packages from requirements file</td>
+                </tr>
+            </table>
+
+            <div class="note">
+                <strong>Note:</strong> Always use virtual environments for Python projects to avoid dependency conflicts.
+            </div>
+        </section>
+
+        <!-- WSL Section -->
+        <section id="wsl" class="tech-section">
+            <h2>🐧 WSL (Windows Subsystem for Linux)</h2>
+
+            <div class="install-section">
+                <h3>Installation</h3>
+
+                <div class="windows-install">
+                    <h4>Windows 11 Installation</h4>
+                    <div class="code-block">
+# Method 1: Using Winget (recommended)<br>
+winget install Microsoft.WSL<br><br>
+
+# Method 2: Using PowerShell (Admin)<br>
+wsl --install<br><br>
+
+# Method 3: Manual installation<br>
+1. Enable WSL feature:<br>
+   dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart<br><br>
+2. Enable Virtual Machine Platform:<br>
+   dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart<br><br>
+3. Restart your computer<br>
+4. Set WSL 2 as default:<br>
+   wsl --set-default-version 2<br><br>
+5. Install a Linux distribution from Microsoft Store (Ubuntu recommended)
+                    </div>
+                </div>
+
+                <div class="ubuntu-install">
+                    <h4>Ubuntu Setup (after WSL installation)</h4>
+                    <div class="code-block">
+# After installing WSL and Ubuntu distribution:<br>
+1. Launch Ubuntu from Start Menu<br>
+2. Set up username and password<br>
+3. Update packages:<br>
+   sudo apt update && sudo apt upgrade -y<br><br>
+
+# Install basic tools:<br>
+sudo apt install build-essential curl git wget -y<br><br>
+
+# Set up SSH (optional):<br>
+sudo apt install openssh-server -y<br>
+sudo service ssh start
+                    </div>
+                </div>
+            </div>
+
+            <h3>Common WSL Commands</h3>
+
+            <table>
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>wsl</code></td>
+                    <td>Launch default WSL distribution</td>
+                </tr>
+                <tr>
+                    <td><code>wsl -l</code></td>
+                    <td>List installed distributions</td>
+                </tr>
+                <tr>
+                    <td><code>wsl -d [distro]</code></td>
+                    <td>Launch specific distribution</td>
+                </tr>
+                <tr>
+                    <td><code>wsl --shutdown</code></td>
+                    <td>Shutdown WSL</td>
+                </tr>
+                <tr>
+                    <td><code>wsl --update</code></td>
+                    <td>Update WSL</td>
+                </tr>
+                <tr>
+                    <td><code>wsl --version</code></td>
+                    <td>Check WSL version</td>
+                </tr>
+                <tr>
+                    <td><code>explorer.exe .</code></td>
+                    <td>Open current directory in Windows Explorer</td>
+                </tr>
+            </table>
+
+            <div class="tip">
+                <strong>Pro Tip:</strong> Access Windows files from WSL at <code>/mnt/c/</code>, <code>/mnt/d/</code>, etc.
+            </div>
+        </section>
+
+        <!-- Rust Section -->
+        <section id="rust" class="tech-section">
+            <h2>🦀 Rust</h2>
+
+            <div class="install-section">
+                <h3>Installation</h3>
+
+                <div class="windows-install">
+                    <h4>Windows 11 Installation</h4>
+                    <div class="code-block">
+# Method 1: Using Winget (recommended)<br>
+winget install Rustlang.Rustup<br><br>
+
+# Method 2: Using rustup (official method)<br>
+1. Download and run rustup-init.exe from https://www.rust-lang.org/tools/install<br>
+2. Follow installation prompts<br>
+3. Choose default installation options<br>
+4. Add Rust to PATH when prompted<br><br>
+
+# Verify installation<br>
+rustc --version<br>
+cargo --version
+                    </div>
+                </div>
+
+                <div class="ubuntu-install">
+                    <h4>Ubuntu Installation</h4>
+                    <div class="code-block">
+# Install dependencies<br>
+sudo apt update<br>
+sudo apt install build-essential curl -y<br><br>
+
+# Install rustup<br>
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh<br><br>
+
+# Follow prompts and choose default installation<br>
+# Add to PATH (add to ~/.bashrc or ~/.zshrc):<br>
+source $HOME/.cargo/env<br><br>
+
+# Verify installation<br>
+rustc --version<br>
+cargo --version
+                    </div>
+                </div>
+            </div>
+
+            <h3>Common Rust Commands</h3>
+
+            <table>
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>cargo new [project]</code></td>
+                    <td>Create a new Rust project</td>
+                </tr>
+                <tr>
+                    <td><code>cargo build</code></td>
+                    <td>Build the project</td>
+                </tr>
+                <tr>
+                    <td><code>cargo run</code></td>
+                    <td>Build and run the project</td>
+                </tr>
+                <tr>
+                    <td><code>cargo test</code></td>
+                    <td>Run tests</td>
+                </tr>
+                <tr>
+                    <td><code>cargo check</code></td>
+                    <td>Check for errors without building</td>
+                </tr>
+                <tr>
+                    <td><code>cargo update</code></td>
+                    <td>Update dependencies</td>
+                </tr>
+                <tr>
+                    <td><code>cargo add [package]</code></td>
+                    <td>Add a dependency to Cargo.toml</td>
+                </tr>
+                <tr>
+                    <td><code>rustc [file.rs]</code></td>
+                    <td>Compile a single Rust file</td>
+                </tr>
+            </table>
+
+            <div class="note">
+                <strong>Note:</strong> Rust uses Cargo as its package manager and build system. All Rust projects should use Cargo for dependency management.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Developer Cheatsheet | Git, Node.js, Python, WSL, Rust | Created for GitHub Pages</p>
+    </footer>
+</body>
+</html>
